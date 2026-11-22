@@ -11,14 +11,15 @@ const Wrapper = styled.div`
   .hero {
     height: 60vh;
     width: 100vw;
-    background: url("/images/main.jpg");
+    background: url("/images/main.png");
+    background-position: center;
     background-size: cover;
     display: flex;
     flex-direction: column;
     justify-content: center;
     color: white;
     position: relative;
-    ${tablet({ height: "70vh" })}
+    ${tablet({ height: "70vh", backgroundPosition: 'center top' })}
   }
 
   h2 {

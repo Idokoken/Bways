@@ -3,7 +3,7 @@ import React from "react";
 function Title({ text1, text2 }) {
   return (
     <div className="inline-flex gap-2 items-center mb-3 font-bold">
-      <p className="text-gray-600">
+      <p className="text-(--primary-color)">
         {text1}
         <span className="text-gray-700 font-medium mx-3">{text2}</span>
       </p>

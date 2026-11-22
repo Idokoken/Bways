@@ -4,8 +4,7 @@ import Home from "./pages/Home";
 import Contact from "./pages/Contact";
 import About from "./pages/About";
 import Cart from "./pages/Cart";
-import Login from "./pages/Login";
-import Register from "./pages/Register";
+import Logon from "./pages/Logon";
 import ErrorPage from "./pages/ErrorPage";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsAndConditions from "./pages/TermsAndConditions";
@@ -29,6 +28,7 @@ import Footer from "./components/Footer";
 import HelpCenter from "./pages/HelpCenter";
 import Blog from "./pages/Blog";
 import AffliatesPage from "./pages/AffliatesPage";
+import ForgotPassword from "./pages/ForgotPassword";
 
 function App() {
   return (
@@ -60,9 +60,8 @@ function App() {
         <Route path="/products" element={<ProductsPage />} />
         <Route path="/product/:productId" element={<SingleProduct />} />
 
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
-
+        <Route path="/logon" element={<Logon />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="*" element={<ErrorPage />} />
       </Routes>
       {/* <Footer /> */}

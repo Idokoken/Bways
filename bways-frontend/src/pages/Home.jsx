@@ -25,8 +25,8 @@ function Home() {
         <LatestArrival />
         <LatestCollection />
         {/* <Products /> */}
-        <BestSeller />
         <MajorCategory />
+        <BestSeller />
         <OurPolicy />
         <Newsletter />
       </Wrapper>

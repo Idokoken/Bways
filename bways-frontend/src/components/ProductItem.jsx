@@ -65,7 +65,7 @@ const Wrapper = styled.div`
     ${tablet({ fontSize: "14px" })}
   }
   .add {
-    background-color: var(--primary-color);
+    background-color: black;
     color: white;
     padding: 4px 10px;
     font-size: 12px;

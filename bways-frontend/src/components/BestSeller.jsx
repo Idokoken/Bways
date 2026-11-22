@@ -3,6 +3,23 @@ import Products from "./Products";
 import { ShopContext } from "./../context/ShopContext";
 import Title from "./Title";
 import ProductItem from "./ProductItem";
+import styled from "styled-components";
+import { tablet } from "../Responsive";
+
+const Wrapper = styled.div`
+  margin: 0;
+  padding: 0;
+
+  .row {
+    display: grid;
+    grid-template-columns: 45% 45%;
+    justify-content: center;
+    gap: 30px;
+    padding: 1rem;
+    margin: 30px;
+    ${tablet({ gridTemplateColumns: "23% 23% 23% 23%" })}
+  }
+`;
 
 function BestSeller() {
   const { products } = useContext(ShopContext);
@@ -15,29 +32,29 @@ function BestSeller() {
   }, [products]);
 
   return (
-    <div className="my-10">
-      <div className="text-center text-3xl py-8">
-        <Title text1={"BEST"} text2={"SELLERS"} />
-        <p className="w-2/3 m-auto text-sm sm:text-sm md:text-base text-gray-600">
-          Lorem ipsum dolor, sit amet consectetur adipisicing elit. Debitis
-          consequatur laborum fugiat temporibus! Fugiat suscipit tenetur dolor
-          deserunt in vero sunt assumenda molestias quibusdam fugit? Delectus
-          assumenda deserunt incidunt nobis.
-        </p>
-      </div>
+    <Wrapper>
+      <div className="my-10">
+        <div className="text-center text-3xl py-8">
+          <Title text1={"BEST"} text2={"SELLERS"} />
+          <p className="w-2/3 m-auto text-sm sm:text-sm md:text-base text-gray-600">
+            Discover the products everyone loves! Explore our most popular
+            picks, trusted by customers and worth adding to your collection
+          </p>
+        </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-5 gap-y-6">
-        {bestSeller.map((item, i) => (
-          <ProductItem
-            key={i}
-            id={item._id}
-            name={item.name}
-            price={item.price}
-            image={item.image}
-          />
-        ))}
+        <div className="row">
+          {bestSeller.map((item, i) => (
+            <ProductItem
+              key={i}
+              id={item._id}
+              name={item.name}
+              price={item.price}
+              image={item.image}
+            />
+          ))}
+        </div>
       </div>
-    </div>
+    </Wrapper>
   );
 }
 

@@ -123,7 +123,7 @@ function Header() {
         />
         <div className="group relative">
           <img
-            onClick={() => (token ? null : navigate("/login"))}
+            onClick={() => (token ? null : navigate("/logon"))}
             src={profile}
             alt="profile-icon"
             className="w-5 cursor-pointer"

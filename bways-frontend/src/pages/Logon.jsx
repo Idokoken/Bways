@@ -9,16 +9,38 @@ import { ShopContext } from "../context/ShopContext";
 import { toast } from "react-toastify";
 
 const Wrapper = styled.div`
-  // width: 100vw;
-  // height: 100vh;
-  // display: flex;
-  // justify-content: center;
-  // align-items: center;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   // font-family: "Poppins", sans-serif;
   // background-color: #000000;
+
+  .content {
+  }
+  a {
+    width: 100px;
+    height: 100px;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    border: 3px solid var(--primary-color);
+    border-radius: 50%;
+  }
+  .head {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  input,
+  button {
+    border-radius: 10px;
+  }
 `;
 
-function Login() {
+function Logon() {
   const [currentState, setCurrentState] = useState("Login");
 
   const { token, setToken, navigate } = useContext(ShopContext);
@@ -74,19 +96,19 @@ function Login() {
   return (
     <Wrapper>
       <div className="content">
-        {/* <div className="head">
-          <img src={brand} alt="brand" width="50" height="50" />
-          <h3 className="my-2">
-            {currentState === "Login" ? "Login" : "Sign Up"}
-          </h3>
-        </div> */}
+        <div className="head">
+          <Link to="/">
+            <img src={brand} alt="brand" width="50" height="50" />
+            <h3 className="my-2 text-bold">Bways</h3>
+          </Link>
+        </div>
         <form
           onSubmit={handleSubmit}
-          className="flex flex-col items-center w-[90%] sm:max-w-96 m-auto mt-14 gap-4 text-2xl"
+          className="flex flex-col items-center w-[90%] sm:max-w-96 m-auto mt-2 gap-4 text-2xl"
         >
-          <div className="inline-flex items-center gap-2 mt-10 mb-2">
+          <div className="inline-flex items-center gap-2 mt-5 mb-2">
             <p className="prata-regular text-3xl ">{currentState}</p>
-            <hr className="border-none h-[1.5px] w-8 bg-gray-800" />
+            {/* <hr className="border-none h-[1.5px] w-8 bg-gray-800" /> */}
           </div>
           {currentState === "Login" ? (
             ""
@@ -118,7 +140,12 @@ function Login() {
             onChange={(e) => setPassword(e.target.value)}
           />
           <div className="w-full flex justify-between text-sm mt-[-8px]">
-            <p className="cursor-pointer">Forgot your Password ?</p>
+            <p
+              className="cursor-pointer"
+              onClick={() => navigate("/forgot-password")}
+            >
+              Forgot your Password ?
+            </p>
             {currentState === "Login" ? (
               <p
                 className="cursor-pointer"
@@ -144,4 +171,4 @@ function Login() {
   );
 }
 
-export default Login;
+export default Logon;
