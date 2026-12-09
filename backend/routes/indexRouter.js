@@ -1,4 +1,8 @@
 const express = require("express");
+const {
+  subscribeNewsletter,
+  getNewsletterSubscribers,
+} = require("../controller/newsletterController");
 
 const indexRouter = express.Router();
 
@@ -21,5 +25,11 @@ indexRouter
       res.status(500).json({ err: "error posting message" });
     }
   });
+
+// Subscribe to Newsletter
+indexRouter.post("/newsletter/subscribe", subscribeNewsletter);
+
+// Protect this endpoint with admin authentication in production
+indexRouter.get("/newsletter/subscribers", getNewsletterSubscribers);
 
 module.exports = indexRouter;

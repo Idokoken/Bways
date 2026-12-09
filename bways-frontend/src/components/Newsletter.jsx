@@ -1,5 +1,8 @@
-import React from "react";
+import React, { useState } from "react";
 import styled from "styled-components";
+import axios from "axios";
+import { BASE_URL } from "../config/api";
+import { toast } from "react-toastify";
 
 const Wrapper = styled.div`
   display: flex;
@@ -26,8 +29,32 @@ const Wrapper = styled.div`
 `;
 
 function Newsletter() {
-  const handleSubmit = (event) => {
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+
+  const handleSubmit = async (event) => {
     event.preventDefault();
+    if (!email.trim()) {
+      toast.error("Please enter your email address.");
+      return;
+    }
+    try {
+      setLoading(true);
+      setMessage("");
+      const resp = await axios.post(`${BASE_URL}/newsletter/subscribe`, {
+        email,
+      });
+      if (resp.data.success) {
+        toast.success(resp.data.message);
+        setEmail("");
+      } else {
+        toast.error(resp.data.message);
+      }
+      console.log(resp.data);
+    } catch (error) {
+      toast.error(error.response?.data?.message);
+      console.log(error.response?.data?.message);
+    }
   };
 
   return (
@@ -50,9 +77,10 @@ function Newsletter() {
               className="w-full sm:flex-1 outline-none py-2.5 px-4"
               type="email"
               name="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
               id="email"
               placeholder="Enter Your Email"
-              required
             />
             <button type="submit" className=" text-white text-xs px-10 py-4">
               SUBSCRIBE

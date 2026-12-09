@@ -136,6 +136,8 @@ const Wrapper = styled.div`
     line-height: 1.7;
   }
 
+  // for Medium and large Screen
+
   @media (max-width: 768px) {
     .about-hero h1 {
       font-size: 30px;

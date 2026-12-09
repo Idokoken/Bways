@@ -15,7 +15,7 @@ const Wrapper = styled.div`
   .help-hero {
     background: #f3f7f3;
     text-align: center;
-    padding: 85px 20px;
+    padding: 50px 20px 20px;
   }
 
   .help-hero h1 {
@@ -32,7 +32,7 @@ const Wrapper = styled.div`
 
   .help-contact {
     text-align: center;
-    padding: 65px 20px;
+    padding: 20px 20px 50px;
     background: #f3f7f3;
   }
 
@@ -53,6 +53,14 @@ const Wrapper = styled.div`
     flex-wrap: wrap;
     gap: 25px;
     margin-top: 25px;
+  }
+  .faq {
+    background: var(--primary-color);
+    color: white;
+    padding: 10px 15px;
+    font-weight: bold;
+    border-radius: 10px;
+    display: inline-block;
   }
 
   .help-contact-details a {
@@ -83,9 +91,12 @@ function HelpCenter() {
           <section className="help-hero">
             <h1>How Can We Help You?</h1>
 
-            <p>
+            <p className="mb-20">
               Find answers to common questions and get the support you need.
             </p>
+            <Link to="/faq" className="faq m-5">
+              Go FAQs
+            </Link>
           </section>
 
           <section className="help-contact">
@@ -97,11 +108,12 @@ function HelpCenter() {
             </p>
 
             <div className="help-contact-details">
-              <Link to="mailto:support@bways.com">
+              <Link to="mailto:support@bways.com" target="_blank">
                 Email: support@bways.com
               </Link>
-
-              <a href="tel:+2348037755443">Call: +2348037755443</a>
+              <Link to="tel:+2348037755443" target="_blank">
+                Call: +2348037755443
+              </Link>
             </div>
           </section>
         </div>

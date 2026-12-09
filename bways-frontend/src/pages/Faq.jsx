@@ -11,6 +11,40 @@ import styled from "styled-components";
 const Wrapper = styled.div`
   // min-height: 60vh;
   font-family: var(--primary-font);
+
+  .faq-hero {
+    min-height: 350px;
+    background: linear-gradient(261.79deg, #5b11bd 0%, #2a0857 62.97%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 50px 20px;
+    color: white;
+  }
+
+  .faq-hero-content {
+    max-width: 750px;
+  }
+
+  .faq-hero h1 {
+    font-size: 42px;
+    font-weight: 700;
+    margin: 15px 0;
+  }
+
+  .faq-hero p {
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.8;
+  }
+
+  // for Medium and large Screen
+
+  @media (max-width: 768px) {
+    .faq-hero h1 {
+      font-size: 30px;
+    }
+  }
 `;
 
 function Faq() {
@@ -20,6 +54,16 @@ function Faq() {
       <Header />
 
       <Wrapper>
+        <section className="faq-hero">
+          <div className="faq-hero-content">
+            <h1>Everything You Need to Know</h1>
+            <p>
+              Your shopping experience matters to us. Explore our FAQs for
+              helpful information, quick solutions, and answers to common
+              questions.
+            </p>
+          </div>
+        </section>
         <div className="px-5 md:px-20 my-10">
           <div>
             <Accordion defaultExpanded>
